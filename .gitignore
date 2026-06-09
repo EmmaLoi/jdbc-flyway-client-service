@@ -1,0 +1,7 @@
+.gradle/
+build/
+.idea/
+*.iml
+
+test.mv.db
+test.trace.db

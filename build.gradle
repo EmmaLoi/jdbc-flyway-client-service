@@ -11,8 +11,5 @@ repositories {
 
 dependencies {
     implementation 'com.h2database:h2:2.2.224'
-}
-
-test {
-    useJUnitPlatform()
+    implementation 'org.flywaydb:flyway-core:10.20.1'
 }

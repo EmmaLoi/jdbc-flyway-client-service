@@ -1,6 +1,6 @@
-# jdbc-h2-manager
+# jdbc-flyway-client-service
 
-Java application for working with an H2 database using JDBC.
+Java application for working with an H2 database using JDBC and Flyway migrations.
 
 ## Technologies
 
@@ -8,34 +8,43 @@ Java application for working with an H2 database using JDBC.
 - Gradle
 - JDBC
 - H2 Database
+- Flyway
 
 ## Description
 
-The project creates and fills a database using SQL scripts.
-It also executes SELECT queries and maps results to Java objects.
+The project uses Flyway to manage database migrations.
+Database structure and test data are created automatically from migration files.
 
-Database connection is implemented using the Singleton pattern.
-SQL queries are executed with PreparedStatement.
+The application also provides CRUD operations for clients using JDBC.
 
 ## Structure
 
 ```text
-sql/
-  init_db.sql
-  populate_db.sql
-  select queries
+src/main/resources/db/migration/
+  V1__init_db.sql
+  V2__populate_db.sql
 
 src/main/java/
   Database.java
-  DatabaseInitService.java
-  DatabasePopulateService.java
-  DatabaseQueryService.java
+  DatabaseMigrationService.java
+  Client.java
+  ClientService.java
 ```
+
+## Client operations
+
+ClientService supports:
+
+- create client
+- get client by id
+- update client name
+- delete client
+- get all clients
+
+Input data is validated before executing database operations.
 
 ## Running
 
-1. Run `DatabaseInitService` to create database tables.
-2. Run `DatabasePopulateService` to insert test data.
-3. Run `DatabaseQueryService` to execute SELECT queries.
+Run `DatabaseMigrationService` to execute Flyway migrations.
 
-All SQL files are stored in the `sql` directory.
+After migration, use `ClientService` methods to work with clients.
